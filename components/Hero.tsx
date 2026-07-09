@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -182,7 +183,9 @@ export default function Hero() {
           style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 36 }}
         >
           <a
-            href="#contact"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             style={{
               display: "inline-flex",
               alignItems: "center",

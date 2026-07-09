@@ -1,3 +1,5 @@
+import { WHATSAPP_URL } from "@/lib/whatsapp";
+
 export default function Contact() {
   return (
     <section
@@ -48,7 +50,9 @@ export default function Contact() {
           Let&apos;s build it.
         </h2>
         <a
-          href="mailto:hello@tla.studio"
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           style={{
             display: "inline-flex",
             alignItems: "center",

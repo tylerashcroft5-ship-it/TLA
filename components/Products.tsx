@@ -1,5 +1,4 @@
-const WHATSAPP_URL =
-  "https://wa.me/447707787826?text=Hi%20TLA%2C%20I%27d%20like%20to%20enquire%20about%20your%20services.";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 const products = [
   {

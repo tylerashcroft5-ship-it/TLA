@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 const links = [
   { href: "#work", label: "Work" },
@@ -69,7 +70,9 @@ export default function Nav() {
             </a>
           ))}
           <a
-            href="#contact"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -190,7 +193,9 @@ export default function Nav() {
             ))}
           </div>
           <a
-            href="#contact"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}
             style={{
               display: "flex",
