@@ -1,23 +1,74 @@
 import { WHATSAPP_URL } from "@/lib/whatsapp";
 
+function LaunchIcon() {
+  return (
+    <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+      <rect x="6" y="10" width="40" height="30" rx="3" stroke="currentColor" strokeWidth="2" />
+      <path d="M6 17h40" stroke="currentColor" strokeWidth="2" />
+      <circle cx="11.5" cy="13.5" r="1.4" fill="currentColor" />
+      <circle cx="16" cy="13.5" r="1.4" fill="currentColor" />
+      <path
+        d="M20 33 L30 23 M30 23h-6 M30 23v6"
+        stroke="var(--red)"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function AutomateIcon() {
+  return (
+    <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+      <circle cx="10" cy="26" r="5" stroke="currentColor" strokeWidth="2" />
+      <circle cx="42" cy="12" r="5" stroke="var(--red)" strokeWidth="2" fill="var(--red)" fillOpacity="0.15" />
+      <circle cx="42" cy="40" r="5" stroke="currentColor" strokeWidth="2" />
+      <path d="M15 24.5 L37 13.5 M15 27.5 L37 38.5" stroke="currentColor" strokeWidth="2" />
+    </svg>
+  );
+}
+
+function GrowthIcon() {
+  return (
+    <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+      <path d="M6 40h40" stroke="currentColor" strokeWidth="2" />
+      <rect x="11" y="28" width="6" height="12" fill="currentColor" fillOpacity="0.35" />
+      <rect x="23" y="20" width="6" height="20" fill="currentColor" fillOpacity="0.35" />
+      <rect x="35" y="10" width="6" height="30" fill="var(--red)" fillOpacity="0.5" />
+      <path
+        d="M9 24 L21 14 L28 19 L41 6"
+        stroke="var(--red)"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M33 6h8v8" stroke="var(--red)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 const products = [
   {
     num: "01",
     name: "Launch Site",
     desc: "A conversion-focused marketing site, designed and shipped in two weeks.",
     featured: false,
+    Icon: LaunchIcon,
   },
   {
     num: "02",
     name: "Automate Suite",
     desc: "Custom AI workflows wired into your tools — leads, ops, and support on autopilot.",
     featured: true,
+    Icon: AutomateIcon,
   },
   {
     num: "03",
     name: "Growth Retainer",
     desc: "Ongoing design + automation on tap. Ship improvements every single week.",
     featured: false,
+    Icon: GrowthIcon,
   },
 ];
 
@@ -97,12 +148,18 @@ export default function Products() {
               style={{
                 height: 180,
                 background: p.featured
-                  ? "repeating-linear-gradient(45deg,#2a1213 0 12px,#140A0A 12px 24px)"
-                  : "repeating-linear-gradient(45deg,#161616 0 12px,#0E0E0E 12px 24px)",
+                  ? "radial-gradient(circle at 50% 50%,rgba(255,30,30,.12) 0%,#140A0A 70%),radial-gradient(rgba(244,243,239,.14) 1px,transparent 1px)"
+                  : "radial-gradient(rgba(244,243,239,.1) 1px,transparent 1px)",
+                backgroundSize: p.featured ? "cover, 16px 16px" : "16px 16px",
                 position: "relative",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
                 borderBottom: `1px solid ${p.featured ? "var(--red)" : "var(--line)"}`,
+                color: p.featured ? "var(--wht)" : "var(--dim)",
               }}
             >
+              <p.Icon />
               <span
                 style={{
                   position: "absolute",
