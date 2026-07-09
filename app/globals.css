@@ -92,6 +92,36 @@ a:hover {
   }
 }
 
+/* Work previews: a tall page capture pans up and down inside the frame,
+   reading like a screen-recording of the site being scrolled. --wh must
+   match the .work-img frame height (overridden at the mobile breakpoint). */
+.work-img {
+  --wh: 340px;
+}
+
+@keyframes workPan {
+  0%,
+  6% {
+    transform: translateY(0);
+  }
+  46%,
+  54% {
+    transform: translateY(calc(-100% + var(--wh)));
+  }
+  94%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.work-pan {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: workPan 26s ease-in-out infinite;
+  will-change: transform;
+}
+
 .product-card {
   border-color: var(--line);
   transition: border-color 0.2s ease;
@@ -183,6 +213,7 @@ a:hover {
   }
   .work-img {
     height: 220px !important;
+    --wh: 220px;
   }
   .marquee {
     font-size: 18px !important;

@@ -51,9 +51,10 @@ function WorkImage({ item }: { item: (typeof cases)[number] }) {
       <Image
         src={item.img}
         alt={item.alt}
-        fill
+        width={1200}
+        height={3400}
         sizes="(max-width: 720px) 100vw, 60vw"
-        style={{ objectFit: "cover", objectPosition: "top" }}
+        className="work-pan"
       />
     </div>
   );
