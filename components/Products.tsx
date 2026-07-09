@@ -1,24 +1,23 @@
+const WHATSAPP_URL =
+  "https://wa.me/447707787826?text=Hi%20TLA%2C%20I%27d%20like%20to%20enquire%20about%20your%20services.";
+
 const products = [
   {
     num: "01",
     name: "Launch Site",
     desc: "A conversion-focused marketing site, designed and shipped in two weeks.",
-    price: "$4,900",
     featured: false,
   },
   {
     num: "02",
     name: "Automate Suite",
     desc: "Custom AI workflows wired into your tools — leads, ops, and support on autopilot.",
-    price: "$9,900",
     featured: true,
   },
   {
     num: "03",
     name: "Growth Retainer",
     desc: "Ongoing design + automation on tap. Ship improvements every single week.",
-    price: "$2,400",
-    priceSuffix: "/mo",
     featured: false,
   },
 ];
@@ -66,7 +65,7 @@ export default function Products() {
           </h2>
         </div>
         <p style={{ maxWidth: 340, margin: 0, color: "var(--dim)", fontSize: 15, lineHeight: 1.6 }}>
-          Fixed-scope offers you can buy today — from a launch-ready site to a fully automated back
+          Fixed-scope offers to get you moving — from a launch-ready site to a fully automated back
           office.
         </p>
       </div>
@@ -143,20 +142,32 @@ export default function Products() {
               </p>
               <div
                 style={{
-                  display: "flex",
-                  alignItems: "baseline",
-                  justifyContent: "space-between",
                   borderTop: `1px solid ${p.featured ? "var(--red)" : "var(--line)"}`,
                   paddingTop: 18,
                 }}
               >
-                <span style={{ fontFamily: "var(--font-archivo)", fontWeight: 900, fontSize: 26 }}>
-                  {p.price}
-                  {p.priceSuffix && (
-                    <span style={{ fontSize: 14, color: "var(--dim)" }}>{p.priceSuffix}</span>
-                  )}
-                </span>
-                <span style={{ color: "var(--red)", fontWeight: 700, fontSize: 14 }}>Buy →</span>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 10,
+                    background: p.featured ? "var(--red)" : "transparent",
+                    color: p.featured ? "#fff" : "var(--wht)",
+                    fontSize: 14,
+                    fontWeight: 700,
+                    letterSpacing: 0.5,
+                    padding: "14px 20px",
+                    borderRadius: 2,
+                    border: p.featured ? "1px solid var(--red)" : "1px solid rgba(244,243,239,.28)",
+                    boxShadow: p.featured ? "0 0 30px rgba(255,30,30,.3)" : "none",
+                  }}
+                >
+                  ENQUIRE NOW &nbsp;→
+                </a>
               </div>
             </div>
           </div>
