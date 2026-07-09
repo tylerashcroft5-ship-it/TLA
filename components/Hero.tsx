@@ -1,10 +1,56 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { WHATSAPP_URL } from "@/lib/whatsapp";
+
+const RED = { color: "var(--red)" };
+
+// Rotating hero headlines. Index 0 is the original; the cycle returns to it.
+const HEADLINES: React.ReactNode[] = [
+  <>
+    Bold digital
+    <br />
+    studio<span style={RED}>.</span> Built
+    <br />
+    to automate.
+  </>,
+  <>
+    Websites that
+    <br />
+    sell<span style={RED}>.</span> Systems
+    <br />
+    that scale.
+  </>,
+  <>
+    We design<span style={RED}>.</span>
+    <br />
+    We automate<span style={RED}>.</span>
+    <br />
+    You grow<span style={RED}>.</span>
+  </>,
+];
+
+const ROTATE_MS = 4200;
+const FADE_MS = 500;
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [headline, setHeadline] = useState(0);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const rotate = setInterval(() => {
+      setVisible(false);
+      window.setTimeout(() => {
+        setHeadline((i) => (i + 1) % HEADLINES.length);
+        setVisible(true);
+      }, FADE_MS);
+    }, ROTATE_MS);
+
+    return () => clearInterval(rotate);
+  }, []);
 
   useEffect(() => {
     const v = videoRef.current;
@@ -176,13 +222,12 @@ export default function Hero() {
             lineHeight: 0.9,
             letterSpacing: -2,
             textTransform: "uppercase",
+            opacity: visible ? 1 : 0,
+            transform: visible ? "translateY(0)" : "translateY(14px)",
+            transition: `opacity ${FADE_MS}ms ease, transform ${FADE_MS}ms ease`,
           }}
         >
-          Bold digital
-          <br />
-          studio<span style={{ color: "var(--red)" }}>.</span> Built
-          <br />
-          to automate.
+          {HEADLINES[headline]}
         </h1>
         <div
           className="hero-ctas"
