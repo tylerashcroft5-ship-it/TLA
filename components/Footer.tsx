@@ -1,3 +1,5 @@
+import { WHATSAPP_URL } from "@/lib/whatsapp";
+
 export default function Footer() {
   return (
     <footer
@@ -25,25 +27,19 @@ export default function Footer() {
         </span>
         <span style={{ width: 8, height: 8, background: "var(--red)", borderRadius: "50%" }} />
       </div>
-      <div
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         style={{
-          display: "flex",
-          gap: 26,
           fontSize: 13,
           color: "var(--dim)",
           fontFamily: "var(--font-space-mono)",
+          letterSpacing: 0.5,
         }}
       >
-        <a href="#" style={{ color: "var(--dim)" }}>
-          Twitter
-        </a>
-        <a href="#" style={{ color: "var(--dim)" }}>
-          LinkedIn
-        </a>
-        <a href="#" style={{ color: "var(--dim)" }}>
-          Dribbble
-        </a>
-      </div>
+        WhatsApp — 07707 787826
+      </a>
       <span style={{ fontFamily: "var(--font-space-mono)", fontSize: 12, color: "var(--dim)" }}>
         © 2026 TLA STUDIO
       </span>

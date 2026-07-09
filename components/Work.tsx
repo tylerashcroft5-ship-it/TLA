@@ -1,21 +1,41 @@
+import Image from "next/image";
+
 const cases = [
   {
-    tag: "BRANDING · WEBFLOW",
-    title: "Northwind Rebrand",
-    desc: "Full visual identity and marketing site for a logistics startup. +140% demo requests in the first quarter.",
-    chips: ["Identity", "Site"],
-    reversed: false,
+    tag: "WEB DESIGN · HEALTHCARE",
+    title: "Cognitive Calmness",
+    desc: "CBT therapy practice site for a registered mental health nurse — calm, editorial design with a built-in enquiry flow.",
+    chips: ["Design", "Build"],
+    img: "/work/cognitive-calmness.jpg",
+    alt: "Cognitive Calmness website — therapy practice homepage",
   },
   {
-    tag: "AI AUTOMATION",
-    title: "Vela Ops Autopilot",
-    desc: "A network of AI agents handling intake, routing, and follow-up — saving the team 30+ hours a week.",
-    chips: ["Agents", "Ops"],
-    reversed: true,
+    tag: "WEB DESIGN · AESTHETICS",
+    title: "Honor Sofia",
+    desc: "Luxury beauty aesthetics & IV therapy clinic — treatments, prices, and an Instagram-first booking journey.",
+    chips: ["Branding", "Site"],
+    img: "/work/honor-sofia.jpg",
+    alt: "Honor Sofia website — beauty aesthetics and IV therapy homepage",
+  },
+  {
+    tag: "WEB DESIGN · CARE SERVICES",
+    title: "Company2You",
+    desc: "Companionship & befriending service for older adults across West Lancs — a warm, trusted presence with booking and pricing built in.",
+    chips: ["Site", "Booking"],
+    img: "/work/company2you.jpg",
+    alt: "Company2You website — companionship service homepage",
+  },
+  {
+    tag: "WEB DESIGN · LOCAL BUSINESS",
+    title: "FAST FIT Tyres",
+    desc: "High-impact site for an Ellesmere Port tyre garage — services, brands, and a call-now conversion focus.",
+    chips: ["Site", "Local"],
+    img: "/work/fastfit-tyres.jpg",
+    alt: "FAST FIT Tyres website — tyre garage homepage",
   },
 ];
 
-function WorkImage() {
+function WorkImage({ item }: { item: (typeof cases)[number] }) {
   return (
     <div
       className="work-img"
@@ -24,22 +44,17 @@ function WorkImage() {
         height: 340,
         borderRadius: 6,
         overflow: "hidden",
-        background: "repeating-linear-gradient(45deg,#161616 0 14px,#0E0E0E 14px 28px)",
+        background: "#0E0E0E",
         border: "1px solid var(--line)",
       }}
     >
-      <span
-        style={{
-          position: "absolute",
-          bottom: 18,
-          left: 18,
-          fontFamily: "var(--font-space-mono)",
-          fontSize: 12,
-          color: "var(--dim)",
-        }}
-      >
-        [ project preview ]
-      </span>
+      <Image
+        src={item.img}
+        alt={item.alt}
+        fill
+        sizes="(max-width: 720px) 100vw, 60vw"
+        style={{ objectFit: "cover", objectPosition: "top" }}
+      />
     </div>
   );
 }
@@ -131,45 +146,41 @@ export default function Work() {
             projects
           </h2>
         </div>
-        <a
-          href="#"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 10,
-            color: "var(--wht)",
-            border: "1px solid rgba(244,243,239,.28)",
-            padding: "14px 24px",
-            borderRadius: 2,
-            fontWeight: 700,
-            fontSize: 14,
-          }}
-        >
-          ALL WORK →
-        </a>
       </div>
 
-      <div
-        className="work-row"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1.4fr 1fr",
-          gap: 32,
-          alignItems: "center",
-          marginBottom: 28,
-        }}
-      >
-        <WorkImage />
-        <WorkCopy item={cases[0]} />
-      </div>
-
-      <div
-        className="work-row-rev"
-        style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: 32, alignItems: "center" }}
-      >
-        <WorkCopy item={cases[1]} />
-        <WorkImage />
-      </div>
+      {cases.map((item, i) =>
+        i % 2 === 0 ? (
+          <div
+            key={item.title}
+            className="work-row"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1.4fr 1fr",
+              gap: 32,
+              alignItems: "center",
+              marginBottom: i < cases.length - 1 ? 28 : 0,
+            }}
+          >
+            <WorkImage item={item} />
+            <WorkCopy item={item} />
+          </div>
+        ) : (
+          <div
+            key={item.title}
+            className="work-row-rev"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1.4fr",
+              gap: 32,
+              alignItems: "center",
+              marginBottom: i < cases.length - 1 ? 28 : 0,
+            }}
+          >
+            <WorkCopy item={item} />
+            <WorkImage item={item} />
+          </div>
+        )
+      )}
     </section>
   );
 }

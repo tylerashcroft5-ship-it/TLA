@@ -10,6 +10,12 @@ export default function Hero() {
     const v = videoRef.current;
     if (!v) return;
 
+    // Respect reduced-motion: show the first frame, don't force playback.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      v.pause();
+      return;
+    }
+
     v.loop = true;
     v.muted = true;
     v.playsInline = true;
@@ -158,7 +164,7 @@ export default function Hero() {
             marginBottom: 20,
           }}
         >
-          {"// THE LEDGER AGENCY"}
+          {"// DESIGN + AUTOMATION STUDIO"}
         </div>
         <h1
           className="hero-h1"

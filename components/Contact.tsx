@@ -70,6 +70,17 @@ export default function Contact() {
         >
           CONTACT US &nbsp;→
         </a>
+        <p
+          style={{
+            margin: "22px 0 0",
+            fontFamily: "var(--font-space-mono)",
+            fontSize: 13,
+            letterSpacing: 0.5,
+            color: "var(--dim)",
+          }}
+        >
+          Opens WhatsApp — 07707 787826 · replies within a few hours
+        </p>
       </div>
     </section>
   );

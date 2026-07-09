@@ -80,6 +80,18 @@ a:hover {
   display: none;
 }
 
+/* Respect reduced-motion: stop the marquee, grid drift, and pulse animations.
+   !important lets these override inline animation shorthands. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 .product-card {
   border-color: var(--line);
   transition: border-color 0.2s ease;
